@@ -1,0 +1,207 @@
+{
+  "entities": {
+    "Class": {
+      "title": "Class",
+      "description": "Represents a classroom course",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "description": "The unique ID of the class" },
+        "name": { "type": "string", "description": "The name of the class" },
+        "section": { "type": "string", "description": "The section details of the class" },
+        "teacher": { "type": "string", "description": "The course instructor's name" },
+        "teacherAvatar": { "type": "string", "description": "URL to the instructor's avatar" },
+        "themeColor": { "type": "string", "description": "Visual theme color of the class" },
+        "iconName": { "type": "string", "description": "Lucide icon name" },
+        "latestTask": { "type": "string", "description": "The latest task headline of the class" },
+        "studentsCount": { "type": "integer", "description": "The total student count" },
+        "createdBy": { "type": "string", "description": "UID of the user who created it" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Timestamp of creation" }
+      },
+      "required": ["id", "name", "section", "teacher", "themeColor", "iconName", "studentsCount", "createdBy"]
+    },
+    "Post": {
+      "title": "Post",
+      "description": "Represents a classroom stream post/announcement",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "type": { "type": "string", "enum": ["announcement", "assignment"] },
+        "authorName": { "type": "string" },
+        "authorAvatar": { "type": "string" },
+        "authorRole": { "type": "string", "enum": ["teacher", "student"] },
+        "time": { "type": "string" },
+        "content": { "type": "string" },
+        "title": { "type": "string" },
+        "attachments": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "type", "authorName", "authorRole", "time", "content"]
+    },
+    "ClassroomComment": {
+      "title": "ClassroomComment",
+      "description": "A comment left on a field post",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "authorName": { "type": "string" },
+        "authorAvatar": { "type": "string" },
+        "authorInitials": { "type": "string" },
+        "time": { "type": "string" },
+        "content": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "authorName", "time", "content"]
+    },
+    "ClassworkItem": {
+      "title": "ClassworkItem",
+      "description": "An assignment, study material, quiz or draft for the class",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "topicId": { "type": "string" },
+        "type": { "type": "string", "enum": ["assignment", "material", "quiz", "draft"] },
+        "title": { "type": "string" },
+        "date": { "type": "string" },
+        "dueDate": { "type": "string" },
+        "size": { "type": "string" },
+        "contentType": { "type": "string" },
+        "status": { "type": "string", "enum": ["published", "draft"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "topicId", "type", "title", "date", "status"]
+    },
+    "Person": {
+      "title": "Person",
+      "description": "A teacher or student enrolled in the class",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "avatarUrl": { "type": "string" },
+        "role": { "type": "string", "enum": ["teacher", "student"] },
+        "email": { "type": "string" },
+        "invitedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "name", "role", "email"]
+    },
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "User profile with persistent auth info",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "name": { "type": "string" },
+        "email": { "type": "string" },
+        "avatarUrl": { "type": "string" }
+      },
+      "required": ["uid", "name", "email"]
+    },
+    "GlobalLesson": {
+      "title": "GlobalLesson",
+      "description": "Master lesson published to repository by Admin",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "content": { "type": "string" },
+        "gradeLevel": { "type": "string" },
+        "status": { "type": "string", "enum": ["published", "draft"] },
+        "createdBy": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "title", "content", "gradeLevel", "status", "createdBy", "createdAt"]
+    },
+    "TeacherLessonAssignment": {
+      "title": "TeacherLessonAssignment",
+      "description": "Admin assignment of a master lesson to a teacher",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "teacherId": { "type": "string" },
+        "teacherEmail": { "type": "string" },
+        "teacherName": { "type": "string" },
+        "lessonId": { "type": "string" },
+        "assignedBy": { "type": "string" },
+        "assignedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "teacherId", "teacherEmail", "teacherName", "lessonId", "assignedBy", "assignedAt"]
+    },
+    "ClassroomLesson": {
+      "title": "ClassroomLesson",
+      "description": "A lesson distributed to a classroom by a teacher",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "lessonId": { "type": "string" },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "content": { "type": "string" },
+        "gradeLevel": { "type": "string" },
+        "assignedBy": { "type": "string" },
+        "assignedAt": { "type": "string", "format": "date-time" },
+        "status": { "type": "string", "enum": ["assigned", "completed"] }
+      },
+      "required": ["id", "lessonId", "title", "content", "gradeLevel", "assignedBy", "assignedAt", "status"]
+    },
+    "StudentLessonInteraction": {
+      "title": "StudentLessonInteraction",
+      "description": "Student work and response on a specific distributed lesson",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "studentId": { "type": "string" },
+        "studentName": { "type": "string" },
+        "studentEmail": { "type": "string" },
+        "response": { "type": "string" },
+        "completedAt": { "type": "string", "format": "date-time" },
+        "status": { "type": "string", "enum": ["draft", "submitted", "graded"] },
+        "score": { "type": "integer" },
+        "feedback": { "type": "string" }
+      },
+      "required": ["id", "studentId", "studentName", "studentEmail", "response", "completedAt", "status"]
+    }
+  },
+  "firestore": {
+    "classes/{classId}": {
+      "schema": { "$ref": "#/entities/Class" },
+      "description": "Stores details about specific course classes"
+    },
+    "classes/{classId}/posts/{postId}": {
+      "schema": { "$ref": "#/entities/Post" },
+      "description": "Stores course announcements and posts"
+    },
+    "classes/{classId}/posts/{postId}/comments/{commentId}": {
+      "schema": { "$ref": "#/entities/ClassroomComment" },
+      "description": "Stores user comments on specific course announcements"
+    },
+    "classes/{classId}/classwork/{itemId}": {
+      "schema": { "$ref": "#/entities/ClassworkItem" },
+      "description": "Stores assignments, slides and tasks"
+    },
+    "classes/{classId}/people/{personId}": {
+      "schema": { "$ref": "#/entities/Person" },
+      "description": "Stores teachers and students rosters"
+    },
+    "classes/{classId}/lessons/{lessonId}": {
+      "schema": { "$ref": "#/entities/ClassroomLesson" },
+      "description": "Stores lessons distributed to this classroom"
+    },
+    "classes/{classId}/lessons/{lessonId}/interactions/{studentId}": {
+      "schema": { "$ref": "#/entities/StudentLessonInteraction" },
+      "description": "Stores individual student deliverables and submissions for the lesson"
+    },
+    "lessons/{lessonId}": {
+      "schema": { "$ref": "#/entities/GlobalLesson" },
+      "description": "Master global lessons library curated by Admin"
+    },
+    "teacherLessons/{teacherLessonId}": {
+      "schema": { "$ref": "#/entities/TeacherLessonAssignment" },
+      "description": "Lessons distributed block by block from admin to specific teachers"
+    },
+    "users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Stores user accounts synced with Firebase integration"
+    }
+  }
+}

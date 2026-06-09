@@ -1,0 +1,6 @@
+{
+  "name": "Classroom Dashboard",
+  "description": "A Google Classroom simulator featuring class creation, stream announcements, assignments, student management, and beautiful customizable colors.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
